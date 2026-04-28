@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservations</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reservation.css">
+</head>
+
+<body>
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div>
+        <h2 class="logo">Providence</h2>
+        <ul class="nav">
+            <li data-page="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+            <li data-page="map"><i class="fas fa-map"></i> Visual Slot Map</li>
+            <li class="active" data-page="reservations"><i class="fas fa-calendar-check"></i> Reservations</li>
+            <li data-page="payments"><i class="fas fa-credit-card"></i> Payments</li>
+            <li data-page="customers"><i class="fas fa-users"></i> Customers</li>
+            <li data-page="manning"><i class="fas fa-user-tie"></i> Manning</li>
+            <li data-page="search"><i class="fas fa-search"></i> Search Burial</li>
+            <li data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+            <li data-page="settings"><i class="fas fa-cog"></i> Account Settings</li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <p class="admin">Admin User<br><span>admin@providence.com</span></p>
+        <button id="logoutBtn">Logout</button>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="main-header">
+    <h1>Reservations Management</h1>
+   
+</div>
+
+<p class="subtitle">Manage and track all memorial lot reservations</p>
+
+<!-- SEARCH -->
+<div class="search-bar">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Search customer, lot, or agent...">
+</div>
+
+<!-- FILTER -->
+<div class="filter-buttons">
+    <button data-filter="all" class="active">All (<span id="countAll">0</span>)</button>
+    <button data-filter="pending">Pending (<span id="countPending">0</span>)</button>
+    <button data-filter="confirmed">Confirmed (<span id="countConfirmed">0</span>)</button>
+    <button data-filter="expired">Expired (<span id="countExpired">0</span>)</button>
+</div>
+
+<!-- TABLE -->
+<div class="table-card">
+<table>
+<thead>
+<tr>
+    <th>Customer</th>
+    <th>Lot</th>
+    <th>Section</th>
+    <th>Amount</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Agent</th>
+    <th>Actions</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+
+</main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Reservation Action</h3>
+    <p id="modalInfo"></p>
+    <div class="modal-actions">
+      <button id="approveBtn" class="btn-confirm">Approve</button>
+      <button id="rejectBtn" class="btn-reject">Reject</button>
+      <button id="closeModal" class="btn-close">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="reservation.js"></script>
+</body>
+</html>

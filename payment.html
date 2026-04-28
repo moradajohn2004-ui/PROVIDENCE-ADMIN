@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div>
+        <h2 class="logo">Providence</h2>
+        <ul class="nav">
+            <li data-page="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+            <li data-page="map"><i class="fas fa-map"></i> Visual Slot Map</li>
+            <li data-page="reservations"><i class="fas fa-calendar-check"></i> Reservations</li>
+            <li class="active" data-page="payments"><i class="fas fa-credit-card"></i> Payments</li>
+            <li data-page="customers"><i class="fas fa-users"></i> Customers</li>
+            <li data-page="manning"><i class="fas fa-user-tie"></i> Manning</li>
+            <li data-page="search"><i class="fas fa-search"></i> Search Burial</li>
+            <li data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+            <li data-page="settings"><i class="fas fa-cog"></i> Account Settings</li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <p class="admin">Admin User<br><span>admin@providence.com</span></p>
+        <button id="logoutBtn">Logout</button>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <div class="main-header">
+        <div>
+            <h1>Payment Verification</h1>
+            <p class="subtitle">Review and verify GCash payment transactions</p>
+        </div>
+    </div>
+
+    <!-- CARDS -->
+    <section class="payment-cards">
+        <div class="payment-card">
+            <p>Pending</p>
+            <h2>2</h2>
+            <span class="warn">Requires action</span>
+        </div>
+
+         <div class="payment-card">
+            <p>Rejected</p>
+            <h2>2</h2>
+            <span class="warn">Failed to comply</span>
+        </div>
+
+        <div class="payment-card">
+            <p>Verified</p>
+            <h2>2</h2>
+            <span class="success">Completed</span>
+        </div>
+
+        <div class="payment-card">
+            <p>Total Amount Today</p>
+            <h2>₱365,000</h2>
+            <span class="info">+₱10,000 vs yesterday</span>
+        </div>
+    </section>
+
+    <!-- ✅ SEARCH BAR (ADDED) -->
+    <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by customer name, lot number, or reference number...">
+    </div>
+
+    <!-- FILTER -->
+    <div class="payment-filters">
+        <button class="active all-btn" data-filter="all">All (5)</button>
+        <button class="pending-btn" data-filter="pending">Pending (2)</button>
+        <button class="verified-btn" data-filter="verified">Verified (2)</button>
+        <button class="rejected-btn" data-filter="rejected">Rejected (1)</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Lot</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Reference</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="paymentTable"></tbody>
+        </table>
+    </div>
+
+</main>
+</div>
+
+<div id="paymentModal" class="modal">
+    <div class="modal-box">
+        <span class="close-btn" onclick="closePaymentModal()">&times;</span>
+
+        <h2>Payment Details</h2>
+
+        <p><strong>Customer:</strong> <span id="mCustomer"></span></p>
+        <p><strong>Lot:</strong> <span id="mLot"></span></p>
+        <p><strong>Amount:</strong> <span id="mAmount"></span></p>
+        <p><strong>Reference:</strong> <span id="mRef"></span></p>
+        <p><strong>Date:</strong> <span id="mDate"></span></p>
+
+        <div class="modal-actions">
+            <button class="btn-confirm" onclick="approve()">Accept</button>
+            <button class="btn-reject" onclick="reject()">Reject</button>
+        </div>
+    </div>
+</div>
+<script src="payment.js"></script>
+</body>
+</html>

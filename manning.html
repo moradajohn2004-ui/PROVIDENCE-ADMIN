@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div>
+        <h2 class="logo">Providence</h2>
+        <ul class="nav">
+            <li data-page="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+            <li data-page="map"><i class="fas fa-map"></i> Visual Slot Map</li>
+            <li data-page="reservations"><i class="fas fa-calendar-check"></i> Reservations</li>
+            <li data-page="payments"><i class="fas fa-credit-card"></i> Payments</li>
+            <li data-page="customers"><i class="fas fa-users"></i> Customers</li>
+            <li class="active" data-page="manning"><i class="fas fa-user-tie"></i> Manning</li>
+            <li data-page="search"><i class="fas fa-search"></i> Search Burial</li>
+            <li data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+            <li data-page="settings"><i class="fas fa-cog"></i> Account Settings</li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <p class="admin">Admin User<br><span>admin@providence.com</span></p>
+        <button id="logoutBtn">Logout</button>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="manning-header">
+    <div>
+        <h1>Team Agent Scheduled</h1>
+        <p class="subtitle">Auto-rotating agent team scheduling system</p>
+    </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+    <span class="legend-item scheduled">Scheduled</span>
+    <span class="legend-item inactive">Not Scheduled</span>
+</div>
+
+<!-- FULL LIST -->
+<div class="manning-card full">
+
+    <div class="manning-card-header">
+        <h3>Agent Teams</h3>
+    </div>
+
+    <div id="agentList"></div>
+
+</div>
+
+</main>
+</div>
+
+<script src="manning.js"></script>
+</body>
+</html>

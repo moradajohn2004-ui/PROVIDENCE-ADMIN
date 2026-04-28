@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="analytics.css">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- SIDEBAR (EXACT COPY STRUCTURE) -->
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">Providence</h2>
+            <ul class="nav">
+                <li data-page="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                <li data-page="map"><i class="fas fa-map"></i> Visual Slot Map</li>
+                <li data-page="reservations"><i class="fas fa-calendar-check"></i> Reservations</li>
+                <li data-page="payments"><i class="fas fa-credit-card"></i> Payments</li>
+                <li data-page="customers"><i class="fas fa-users"></i> Customers</li>
+                <li data-page="manning"><i class="fas fa-user-tie"></i> Manning</li>
+                <li data-page="search"><i class="fas fa-search"></i> Search Burial</li>
+                <li class="active" data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+                <li data-page="settings"><i class="fas fa-cog"></i> Account Settings</li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <p class="admin"> Admin User<br>
+            <span>admin@providence.com</span> </p>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+        <h1>AI-Powered Yearly Sales Analytics</h1>
+        <p class="subtitle">
+            AI-based analytics feature that monitors and analyzes yearly lots sold and revenue performance.
+        </p>
+
+        <!-- CARDS -->
+        <section class="analytics-cards">
+            <div class="analytics-card green">
+                <h3>Total Lots Sold</h3>
+                <h2 id="totalLots">0</h2>
+                <p>2020 - 2026</p>
+            </div>
+
+            <div class="analytics-card gold">
+                <h3>Total Revenue</h3>
+                <h2 id="totalRevenue">₱0</h2>
+                <p>Overall Revenue</p>
+            </div>
+        </section>
+
+        <!-- CHARTS -->
+        <section class="charts">
+            <div class="chart-box">
+                <h3>Yearly Lots Sold</h3>
+                <canvas id="lotsChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>Yearly Revenue</h3>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="analytics.js"></script>
+</body>
+</html>

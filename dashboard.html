@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Providence Dashboard</title>
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">Providence</h2>
+            <ul class="nav">
+                <li class="active" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                <li data-page="map"><i class="fas fa-map"></i> Visual Slot Map</li>
+                <li data-page="reservations"><i class="fas fa-calendar-check"></i> Reservations</li>
+                <li data-page="payments"><i class="fas fa-credit-card"></i> Payments</li>
+                <li data-page="customers"><i class="fas fa-users"></i> Customers</li>
+                <li data-page="manning"><i class="fas fa-user-tie"></i> Manning</li>
+                <li data-page="search"><i class="fas fa-search"></i> Search Burial</li>
+                <li data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+                <li data-page="settings"><i class="fas fa-cog"></i> Account Settings</li>
+            </ul>
+        </div>
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+            <p class="admin"> Admin User<br>
+            <span>admin@providence.com</span> </p>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+        <h1>Dashboard Overview</h1>
+        <p class="subtitle">Welcome back, Admin! Here's what's happening today.</p>
+
+        <!-- CARDS -->
+        <section class="cards">
+            <div class="card">Total Lots<br><strong>1,245</strong></div>
+            <div class="card">Available<br><strong>428</strong></div>
+            <div class="card">Reserved<br><strong>89</strong></div>
+            <div class="card">Sold This Year<br><strong>545</strong></div>
+        </section>
+
+        <!-- CHARTS -->
+        <section class="charts">
+            <div class="chart-box">
+                <h3>Monthly Sales Trend</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Sales by Section</h3>
+                <canvas id="barChart"></canvas>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="dashboard.js"></script>
+</body>
+</html>

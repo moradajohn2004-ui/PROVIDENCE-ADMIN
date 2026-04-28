@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Providence Visual Slot Map</title>
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">Providence</h2>
+            <ul class="nav">
+                <li data-page="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                <li class="active" data-page="map"><i class="fas fa-map"></i> Visual Slot Map</li>
+                <li data-page="reservations"><i class="fas fa-calendar-check"></i> Reservations</li>
+                <li data-page="payments"><i class="fas fa-credit-card"></i> Payments</li>
+                <li data-page="customers"><i class="fas fa-users"></i> Customers</li>
+                <li data-page="manning"><i class="fas fa-user-tie"></i> Manning</li>
+                <li data-page="search"><i class="fas fa-search"></i> Search Burial</li>
+                <li data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+                <li data-page="settings"><i class="fas fa-cog"></i> Account Settings</li>
+            </ul>
+        </div>
+        <!-- FOOTER -->
+        <div class="sidebar-footer">
+            <p class="admin"> Admin User<br>
+            <span>admin@providence.com</span> </p>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+        <h1>Visual Slot Map</h1>
+        <p class="subtitle">Real-time memorial lot availability</p>
+
+        <!-- FILTERS -->
+        <div class="filters">
+            <select id="sectionFilter">
+                <option value="all">All Sections</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="available">Available</option>
+                <option value="reserved">Reserved</option>
+                <option value="sold">Sold</option>
+            </select>
+            <button id="exportBtn">Export Data</button>
+        </div>
+
+        <!-- MAP -->
+        <div class="map-container">
+            <h3>Section A</h3>
+            <div class="slot-grid" id="sectionA"></div>
+
+            <h3>Section B</h3>
+            <div class="slot-grid" id="sectionB"></div>
+        </div>
+    </main>
+</div>
+<script src="visualslotmap.js"></script>
+</body>
+</html>

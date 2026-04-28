@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div>
+        <h2 class="logo">Providence</h2>
+        <ul class="nav">
+            <li data-page="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+            <li data-page="map"><i class="fas fa-map"></i> Visual Slot Map</li>
+            <li data-page="reservations"><i class="fas fa-calendar-check"></i> Reservations</li>
+            <li data-page="payments"><i class="fas fa-credit-card"></i> Payments</li>
+            <li data-page="customers"><i class="fas fa-users"></i> Customers</li>
+            <li data-page="manning"><i class="fas fa-user-tie"></i> Manning</li>
+            <li data-page="search"><i class="fas fa-search"></i> Search Burial</li>
+            <li data-page="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+            <li class="active" data-page="asettings"><i class="fas fa-cog"></i> Account Settings</li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <p class="admin">Admin User<br><span>admin@providence.com</span></p>
+        <button id="logoutBtn">Logout</button>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="settings-header">
+    <h1>Account Settings</h1>
+    <p class="subtitle">Manage your account information</p>
+</div>
+
+<div class="settings-card">
+
+    <h3>Profile Information</h3>
+
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <h3>Change Password</h3>
+
+    <label>Current Password</label>
+    <input type="password" id="currentPassword">
+
+    <label>New Password</label>
+    <input type="password" id="newPassword">
+
+    <label>Confirm Password</label>
+    <input type="password" id="confirmPassword">
+
+    <div class="settings-actions">
+        <button class="btn-save" onclick="saveSettings()">Save Changes</button>
+    </div>
+
+</div>
+
+</main>
+</div>
+
+<script src="asettings.js"></script>
+</body>
+</html>
